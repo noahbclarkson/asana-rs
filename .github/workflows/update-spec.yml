@@ -88,7 +88,7 @@ jobs:
             -e "s/^fetched: .*/fetched: $(date -u +%F)/" \
             spec/UPSTREAM
 
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         if: steps.upstream.outputs.changed == 'true'
         with:
           toolchain: stable
@@ -188,7 +188,7 @@ jobs:
 
       - name: Open or update the pull request
         if: steps.upstream.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: spec-update
           delete-branch: true
